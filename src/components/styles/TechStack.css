@@ -1,0 +1,193 @@
+.techstack-section {
+  position: relative;
+  z-index: 1;
+  background-color: var(--backgroundColor);
+  padding: 80px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.techstack-section h2 {
+  font-size: 70px;
+  font-weight: 500;
+  margin-top: 0;
+  margin-bottom: 70px;
+  text-align: center;
+}
+
+.techstack-section h2 > span {
+  color: var(--accentColor);
+}
+
+.techstack-pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.tech-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.tech-tile {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: default;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.tech-icon {
+  font-size: 32px;
+  color: #fff;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.tech-name {
+  font-size: 11px;
+  font-weight: 400;
+  color: #fff;
+  opacity: 0.4;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+/* Hover effects */
+.tech-tile:hover {
+  border-color: var(--brand-color, var(--accentColor));
+  background: rgba(94, 234, 212, 0.08); /* slight teal tint */
+  box-shadow: 0 0 25px rgba(94, 234, 212, 0.2), inset 0 0 15px rgba(94, 234, 212, 0.1);
+  transform: translateY(-5px);
+}
+
+.tech-tile:hover .tech-icon {
+  opacity: 1;
+  color: var(--brand-color, var(--accentColor));
+  transform: scale(1.15);
+}
+
+.tech-tile:hover .tech-name {
+  opacity: 1;
+  color: #fff;
+}
+
+/* Add a subtle glow behind the entire pyramid to mimic the screenshot */
+.techstack-pyramid::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.05) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Responsive Scaling */
+@media screen and (max-width: 1400px) {
+  .techstack-section h2 {
+    font-size: 50px;
+    margin-bottom: 50px;
+  }
+
+  .tech-tile {
+    width: 90px;
+    height: 90px;
+    border-radius: 16px;
+  }
+
+  .tech-icon {
+    font-size: 28px;
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  /* Let it wrap more naturally on tablets */
+  .tech-row {
+    gap: 15px;
+  }
+
+  .techstack-pyramid {
+    gap: 15px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .techstack-section h2 {
+    font-size: 40px;
+    margin-bottom: 40px;
+  }
+
+  .tech-tile {
+    width: 80px;
+    height: 80px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+
+  .tech-icon {
+    font-size: 24px;
+  }
+
+  .tech-name {
+    font-size: 10px;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  /* On very small screens, the pyramid structure is hard to fit horizontally, so we shrink more */
+  .techstack-pyramid {
+    gap: 10px;
+  }
+  
+  .tech-row {
+    gap: 10px;
+  }
+
+  .tech-tile {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+  }
+
+  .tech-icon {
+    font-size: 20px;
+  }
+  
+  .tech-name {
+    font-size: 9px;
+    display: none; /* May be too small, hide on mobile? or just keep it small */
+  }
+  .tech-tile:hover .tech-name {
+    display: block; /* Show on hover maybe? Or let's just keep it visible */
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .tech-name {
+    display: block;
+    font-size: 8px; /* really small */
+  }
+}
